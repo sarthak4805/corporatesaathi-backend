@@ -1,0 +1,41 @@
+.
+├── backend_structure.txt
+├── controllers
+│   ├── authController.js
+│   └── clientController.js
+├── database.json
+├── db.js
+├── middleware
+│   ├── auth.js
+│   └── validation.js
+├── models
+│   ├── Admin.js
+│   ├── Announcement.js
+│   ├── Assignment.js
+│   ├── Attendance.js
+│   ├── AuditLog.js
+│   ├── Client.js
+│   ├── Department.js
+│   ├── Employee.js
+│   ├── Enrollment.js
+│   ├── Financial.js
+│   ├── Leave.js
+│   ├── Notification.js
+│   ├── Payroll.js
+│   ├── Performance.js
+│   ├── Project.js
+│   ├── Request.js
+│   ├── Service.js
+│   └── User.js
+├── package-lock.json
+├── package.json
+├── routes
+│   ├── auth.js
+│   └── client.js
+├── seeder
+├── seeder.js
+├── server.js
+└── utils
+    └── jwt.js
+
+7 directories, 32 files
