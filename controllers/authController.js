@@ -1,5 +1,4 @@
 import Client from "../models/Client.js";
-import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import { generateToken } from "../utils/jwt.js";
 
@@ -27,7 +26,7 @@ export const register = async (req, res) => {
     // Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Create client with password
+    // Create client (ONLY ONE MODEL NOW!)
     const client = await Client.create({
       name,
       email: email.toLowerCase(),
@@ -35,14 +34,6 @@ export const register = async (req, res) => {
       phone: phone || null,
       company_name: company_name || null,
       status: "active",
-    });
-
-    // Also create in User model (if using User model)
-    await User.create({
-      email: email.toLowerCase(),
-      password: hashedPassword,
-      role: "Client",
-      linked_id: client._id,
     });
 
     // Generate JWT
@@ -77,7 +68,7 @@ export const register = async (req, res) => {
   }
 };
 
-// Login (Client or Admin)
+// Login
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -97,7 +88,7 @@ export const login = async (req, res) => {
       return res.status(401).json({
         success: false,
         message: "Email not registered. Please sign up first.",
-        isNewUser: true, // ✅ IMPORTANT: Frontend checks this!
+        isNewUser: true,
       });
     }
 
@@ -108,6 +99,14 @@ export const login = async (req, res) => {
       return res.status(401).json({
         success: false,
         message: "Invalid password. Please try again.",
+      });
+    }
+
+    // Check if account is active
+    if (client.status !== "active") {
+      return res.status(403).json({
+        success: false,
+        message: `Account is ${client.status}. Please contact support.`,
       });
     }
 

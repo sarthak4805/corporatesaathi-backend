@@ -14,9 +14,30 @@ export const validateRegister = (req, res, next) => {
     errors.push("Valid email is required");
   }
 
-  // Password validation
-  if (!password || password.length < 6) {
-    errors.push("Password must be at least 6 characters");
+  // STRONG PASSWORD VALIDATION
+  if (!password) {
+    errors.push("Password is required");
+  } else if (password.length < 8) {
+    errors.push("Password must be at least 8 characters");
+  } else {
+    // Check for uppercase
+    if (!/[A-Z]/.test(password)) {
+      errors.push("Password must contain at least one uppercase letter (A-Z)");
+    }
+    // Check for lowercase
+    if (!/[a-z]/.test(password)) {
+      errors.push("Password must contain at least one lowercase letter (a-z)");
+    }
+    // Check for number
+    if (!/[0-9]/.test(password)) {
+      errors.push("Password must contain at least one number (0-9)");
+    }
+    // Check for special character
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+      errors.push(
+        "Password must contain at least one special character (!@#$%^&*...)"
+      );
+    }
   }
 
   // Phone validation (optional but if provided, must be valid)
