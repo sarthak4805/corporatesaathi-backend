@@ -58,7 +58,7 @@ export const getAllServices = async (req, res) => {
     res.json({
       success: true,
       count: services.length,
-      data: services,
+      services: services,
     });
   } catch (error) {
     console.error("Get services error:", error);

@@ -10,15 +10,15 @@ import { authenticate, authorizeRole } from "../middleware/auth.js";
 
 const router = express.Router();
 
-// All routes require authentication
-router.use(authenticate);
+// PUBLIC ROUTES (no auth required)
+router.get("/services", getAllServices); // Anyone can view services
+router.get("/services/:id", getServiceDetails);
+
+// PROTECTED ROUTES (require authentication)
+router.use(authenticate); // All routes below need auth
 
 // Dashboard stats (Client only)
 router.get("/dashboard/stats", authorizeRole(["Client"]), getDashboardStats);
-
-// Services routes
-router.get("/services", getAllServices); // All authenticated users can view
-router.get("/services/:id", getServiceDetails);
 
 // Enrolled services (Client only)
 router.get("/my-services", authorizeRole(["Client"]), getEnrolledServices);

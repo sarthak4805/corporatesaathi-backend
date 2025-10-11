@@ -1,5 +1,12 @@
 import express from "express";
-import { register, login, getProfile } from "../controllers/authController.js";
+import {
+  googleAuth,
+  register,
+  login,
+  verifyOTPHandler,
+  resendOTP,
+  getProfile,
+} from "../controllers/authController.js";
 import { authenticate } from "../middleware/auth.js";
 import {
   validateRegister,
@@ -9,9 +16,12 @@ import {
 
 const router = express.Router();
 
-// Public routes with validation
+// Public routes
 router.post("/register", sanitizeInput, validateRegister, register);
+router.post("/auth/google", googleAuth);
 router.post("/login", sanitizeInput, validateLogin, login);
+router.post("/verify-otp", sanitizeInput, verifyOTPHandler);
+router.post("/resend-otp", sanitizeInput, resendOTP);
 
 // Protected routes
 router.get("/me", authenticate, getProfile);

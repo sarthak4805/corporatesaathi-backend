@@ -15,8 +15,8 @@ const clientSchema = new mongoose.Schema(
     },
     password: {
       type: String,
-      required: true,
-      minlength: 8, // Changed from 6 to 8
+      required: false, // Not required for Google auth users
+      minlength: 8,
     },
     phone: {
       type: String,
@@ -31,18 +31,36 @@ const clientSchema = new mongoose.Schema(
       enum: ["active", "inactive", "suspended"],
       default: "active",
     },
-    created_at: {
+    otp: {
+      type: String,
+      default: null,
+    },
+    otp_expiry: {
       type: Date,
-      default: Date.now,
+      default: null,
+    },
+    is_verified: {
+      type: Boolean,
+      default: false,
+    },
+    // Google OAuth field
+    google_id: {
+      type: String,
+      default: null,
+      unique: true,
+      sparse: true, // Allows multiple null values
     },
   },
   { timestamps: true }
 );
 
-// Don't return password when converting to JSON
+// Don't return password or sensitive fields when converting to JSON
 clientSchema.methods.toJSON = function () {
   const obj = this.toObject();
   delete obj.password;
+  delete obj.otp;
+  delete obj.otp_expiry;
+  delete obj.google_id;
   return obj;
 };
 

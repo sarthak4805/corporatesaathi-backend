@@ -40,10 +40,15 @@ export const validateRegister = (req, res, next) => {
     }
   }
 
-  // Phone validation (optional but if provided, must be valid)
+  // Phone validation
   if (phone) {
-    const phoneRegex = /^[0-9]{10}$/;
-    if (!phoneRegex.test(phone)) {
+    // Remove all non-digit characters
+    const digits = phone.replace(/\D/g, "");
+
+    // Take the last 10 digits only (ignore country codes like +91)
+    const cleanedPhone = digits.slice(-10);
+
+    if (cleanedPhone.length !== 10) {
       errors.push("Phone must be 10 digits");
     }
   }

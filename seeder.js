@@ -53,28 +53,42 @@ const seedDatabase = async () => {
     }
     const data = JSON.parse(fs.readFileSync(filePath, "utf-8"));
 
+    console.log("\n🗑️  Clearing existing collections...");
+
     // Insert data into collections
     for (const [collectionName, documents] of Object.entries(data)) {
-      if (documents.length === 0) continue;
-
       const collection = db.collection(collectionName);
 
       // Clear existing documents
-      await collection.deleteMany({});
+      const deleteResult = await collection.deleteMany({});
+      console.log(
+        `   Cleared ${deleteResult.deletedCount} documents from ${collectionName}`
+      );
+
+      // Skip if no documents to insert
+      if (!documents || documents.length === 0) {
+        console.log(`   ℹ️  No documents to insert into ${collectionName}`);
+        continue;
+      }
 
       // Convert string IDs to ObjectIds
       const convertedDocuments = convertToObjectId(documents);
 
       await collection.insertMany(convertedDocuments);
       console.log(
-        `✅ Inserted ${documents.length} documents into ${collectionName}`
+        `   ✅ Inserted ${documents.length} documents into ${collectionName}`
       );
     }
 
-    console.log("\n🎉 Database seeding completed!");
+    console.log("\n🎉 Database seeding completed successfully!");
+    console.log("\n📊 Summary:");
+    console.log(`   Database: ${DB_NAME}`);
+    console.log(`   Collections seeded: ${Object.keys(data).length}`);
+
     process.exit(0);
   } catch (err) {
-    console.error("❌ Error seeding database:", err);
+    console.error("\n❌ Error seeding database:", err.message);
+    console.error(err);
     process.exit(1);
   }
 };
